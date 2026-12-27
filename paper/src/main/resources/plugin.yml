@@ -1,16 +1,16 @@
-name: OpenSesame
+name: VoiceRedstone
 version: '${version}'
-main: dev.opensesame.OpenSesamePaper
+main: dev.voiceredstone.VoiceRedstonePaper
 api-version: '${api}'
 description: Activate sculk sensors with your voice through Simple Voice Chat
 license: Apache-2.0
 depend: [voicechat]
 permissions:
-  opensesame.admin:
-    description: /opensesame unbreakable, list and reload; includes opensesame.edit
+  voiceredstone.admin:
+    description: All /voiceredstone commands and the unbreakable switch; includes voiceredstone.edit
     default: op
     children:
-      opensesame.edit: true
-  opensesame.edit:
-    description: Add, remove and clear sensor keywords (commands and the echo shard menu)
+      voiceredstone.edit: true
+  voiceredstone.edit:
+    description: Add, change and remove sensor keywords in the echo shard menu
     default: true

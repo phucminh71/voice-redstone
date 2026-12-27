@@ -1,18 +1,11 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
 }
 
 def mc = findProperty('mc')
 def versionProperties = new Properties()
 file("versions/${mc}/gradle.properties").withInputStream { versionProperties.load(it) }
 versionProperties.each { key, value -> ext.set(key, value) }
-def obfuscated = project.obfuscated.toBoolean()
-def mod = obfuscated ? 'modImplementation' : 'implementation'
-def modRuntime = obfuscated ? 'modRuntimeOnly' : 'runtimeOnly'
-
-apply plugin: obfuscated ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
-
 version = "${project.version}+${mc}"
 layout.buildDirectory = file("build/${mc}")
 
@@ -28,18 +21,16 @@ repositories {
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	if (obfuscated)
-		mappings loom.officialMojangMappings()
-	add(mod, "net.fabricmc:fabric-loader:${project.loader_version}")
-	add(mod, "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
+	implementation("net.fabricmc:fabric-loader:${project.loader_version}")
+	implementation("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
 
 	// Simple Voice Chat plugin API (provided at runtime by the Simple Voice Chat mod)
 	implementation "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}"
-	add(modRuntime, "de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}:fabric-stub")
-	add(modRuntime, "maven.modrinth:simple-voice-chat:fabric-${project.voicechat_mod_version}")
+	runtimeOnly("de.maxhenkel.voicechat:voicechat-api:${project.voicechat_api_version}:fabric-stub")
+	runtimeOnly("maven.modrinth:simple-voice-chat:fabric-${project.voicechat_mod_version}")
 
 	// Hides our game events from client registry sync so vanilla clients can join
-	add(mod, include("eu.pb4:polymer-reg-sync-manipulator:${project.polymer_version}"))
+	implementation(include("eu.pb4:polymer-reg-sync-manipulator:${project.polymer_version}"))
 
 	// Vosk (bundled natives: linux-x86-64, win32-x86-64, darwin) + JNA, shipped jar-in-jar
 	implementation("com.alphacephei:vosk:${project.vosk_version}") {
@@ -57,9 +48,13 @@ processResources {
 	def values = [version: project.version, minecraft: project.minecraft_dependency, java: project.java_version]
 	inputs.properties values
 
-	filesMatching(["fabric.mod.json", "opensesame.mixins.json"]) {
+	filesMatching(["fabric.mod.json", "voiceredstone.mixins.json"]) {
 		expand values
 	}
+}
+
+jar {
+	from('LICENSE', 'THIRD-PARTY-NOTICES')
 }
 
 tasks.withType(JavaCompile).configureEach {
@@ -85,7 +80,7 @@ sourceSets {
 fabricApi {
 	configureTests {
 		createSourceSet = true
-		modId = "opensesame-gametest"
+		modId = "voiceredstone-gametest"
 		enableClientGameTests = false
 		eula = true
 	}

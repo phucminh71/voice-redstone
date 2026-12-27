@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "dev.voiceredstone.mixin",
+  "compatibilityLevel": "JAVA_${java}",
+  "mixins": [
+    "BlockItemMixin",
+    "CustomClickActionMixin",
+    "EnderDragonMixin",
+    "LevelDestroyBlockMixin",
+    "ServerExplosionMixin",
+    "SculkSensorVibrationUserMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

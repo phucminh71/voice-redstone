@@ -54,7 +54,7 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 processResources {
-	def values = [version: project.version, api: project.paper_api_version]
+	def values = [version: project.version, api: mc]
 	inputs.properties values
 	filesMatching("plugin.yml") {
 		expand values
@@ -62,8 +62,9 @@ processResources {
 }
 
 jar {
-	archiveBaseName = 'open-sesame-paper'
+	archiveBaseName = 'voice-redstone-paper'
 	from { configurations.shade.collect { zipTree(it) } }
+	from('../LICENSE', '../THIRD-PARTY-NOTICES')
 }
 
 test {
