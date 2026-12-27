@@ -74,7 +74,7 @@ final class SpeechEngine {
             return null;
         }
         boolean downloaded = false;
-        if (!Files.isDirectory(dir) && config.language.equals("en-us")) {
+        if (!Files.isDirectory(dir) && config.downloadModel && config.language.equals("en-us")) {
             try {
                 downloadModel(dir);
                 downloaded = true;

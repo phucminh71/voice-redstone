@@ -8,7 +8,7 @@ Vosk API 0.3.45 (com.alphacephei:vosk), Alpha Cephei Inc. and contributors
 
   The Windows build of Vosk also contains these MinGW-w64 runtime libraries:
   - libstdc++-6.dll, libgcc_s_seh-1.dll: GCC runtime, GNU GPL v3 with the
-    GCC Runtime Library Exception 3.1
+    GCC Runtime Library Exception 3.1 (see licenses/GPL-3.0.txt)
     https://www.gnu.org/licenses/gcc-exception-3.1.html
   - libwinpthread-1.dll: MinGW-w64 winpthreads, MIT and ZPL 2.1 licenses
     https://www.mingw-w64.org
@@ -18,7 +18,7 @@ Java Native Access (JNA) 5.17.0 (net.java.dev.jna:jna), Fabric mod only
   https://github.com/java-native-access/jna
 
 Polymer Registry Sync Manipulator (eu.pb4:polymer-reg-sync-manipulator), Fabric mod only, by Patbox
-  License: GNU LGPL v3 (repository), MIT (as declared in its fabric.mod.json)
+  License: GNU LGPL v3 (see licenses/LGPL-3.0.txt and licenses/GPL-3.0.txt)
   https://github.com/Patbox/polymer
   Bundled unmodified as a separate nested jar that can be replaced.
 

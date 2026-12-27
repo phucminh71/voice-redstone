@@ -65,6 +65,7 @@ jar {
 	archiveBaseName = 'voice-redstone-paper'
 	from { configurations.shade.collect { zipTree(it) } }
 	from('../LICENSE', '../THIRD-PARTY-NOTICES')
+	into('licenses') { from('../licenses') }
 }
 
 test {

@@ -25,6 +25,8 @@ public final class VoiceRedstoneConfig {
 
     public String language = "en-us";
 
+    public boolean downloadModel = true;
+
     public int maxRecognizers = 16;
 
     public int recognizerThreads = 2;
